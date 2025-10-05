@@ -20,6 +20,19 @@
     @method('PUT')
 
     <div class="mb-3">
+    <label>Employer</label>
+    <select name="employer_id" class="form-control" required>
+        <option value="">Select Employer</option>
+        @foreach($employers as $employer)
+            <option value="{{ $employer->id }}"
+                {{ old('employer_id', $project->employer_id ?? '') == $employer->id ? 'selected' : '' }}>
+                {{ $employer->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
+    <div class="mb-3">
         <label>Title</label>
         <input type="text" name="title" class="form-control" value="{{ $project->title }}" required>
     </div>

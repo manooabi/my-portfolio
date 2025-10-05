@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Employer;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +21,8 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return view('admin.projects.create');
+        $employers = Employer::all();
+        return view('admin.projects.create', compact('employers'));
     }
 
     public function store(Request $request)
@@ -30,6 +32,7 @@ class ProjectController extends Controller
             'description' => 'nullable|string',
             'url' => 'nullable|url',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+             'employer_id' => 'required|exists:employers,id',
         ]);
 
         if ($request->hasFile('image')) {
@@ -43,7 +46,8 @@ class ProjectController extends Controller
 
     public function edit(Project $project)
     {
-        return view('admin.projects.edit', compact('project'));
+       $employers = Employer::all();
+    return view('admin.projects.edit', compact('project', 'employers'));
     }
 
     public function update(Request $request, Project $project)
@@ -53,6 +57,7 @@ class ProjectController extends Controller
             'description' => 'nullable|string',
             'url' => 'nullable|url',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+             'employer_id' => 'required|exists:employers,id',
         ]);
 
         if ($request->hasFile('image')) {

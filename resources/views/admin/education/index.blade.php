@@ -19,7 +19,8 @@
             <th>Institution</th>
             <th>Course Title</th>
             <th>Degree Type</th>
-            <th>Duration</th>
+            <th>Start date</th>
+            <th>END date</th>
             <th>Pass Category</th>
             <th>Actions</th>
         </tr>
@@ -28,10 +29,14 @@
         @foreach($educations as $edu)
         <tr>
             <td>{{ $edu->id }}</td>
-            <td>{{ $edu->institution }}</td>
+            <td>{{ $edu->institution ? $edu->institution->name : '-' }}</td>
             <td>{{ $edu->course_title }}</td>
             <td>{{ $edu->degree_type }}</td>
-            <td>{{ $edu->duration }}</td>
+         <td>
+    {{ $edu->start_date ? \Carbon\Carbon::parse($edu->start_date)->format('Y') : '-' }} -
+    {{ $edu->end_date ? \Carbon\Carbon::parse($edu->end_date)->format('Y') : 'Present' }}
+</td>
+
             <td>{{ $edu->pass_category }}</td>
             <td>
                 <a href="{{ route('educations.edit', $edu) }}" class="btn btn-sm btn-warning">Edit</a>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Education;
+use App\Models\Institution;
 use Illuminate\Http\Request;
 
 class EducationController extends Controller
@@ -16,17 +17,20 @@ class EducationController extends Controller
 
     public function create()
     {
-        return view('admin.education.create');
+           $institutions = Institution::all();
+            return view('admin.education.create', compact('institutions'));
     }
 
     public function store(Request $request)
     {
         $data = $request->validate([
-            'institution' => 'required|string|max:255',
+            'institution_id' => 'required|exists:institutions,id',
             'course_title' => 'required|string|max:255',
             'degree_type' => 'required|string|max:255',
             'duration' => 'nullable|string|max:255',
             'pass_category' => 'nullable|string|max:255',
+            'start_date' => 'nullable|integer|min:1900|max:' . date('Y'),
+    'end_date' => 'nullable|integer|min:1900|max:' . date('Y'),
         ]);
 
         Education::create($data);
@@ -36,17 +40,20 @@ class EducationController extends Controller
 
     public function edit(Education $education)
     {
-        return view('admin.educations.edit', compact('education'));
+           $institutions = Institution::all();
+            return view('admin.education.edit', compact('education', 'institutions'));
     }
 
     public function update(Request $request, Education $education)
     {
         $data = $request->validate([
-            'institution' => 'required|string|max:255',
+            'institution_id' => 'required|exists:institutions,id',
             'course_title' => 'required|string|max:255',
             'degree_type' => 'required|string|max:255',
             'duration' => 'nullable|string|max:255',
             'pass_category' => 'nullable|string|max:255',
+            'start_date' => 'nullable|integer|min:1900|max:' . date('Y'),
+    'end_date' => 'nullable|integer|min:1900|max:' . date('Y'),
         ]);
 
         $education->update($data);

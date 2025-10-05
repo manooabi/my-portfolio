@@ -16,6 +16,7 @@
     <thead>
         <tr>
             <th>ID</th>
+              <th>Employer name</th>
             <th>Title</th>
             <th>Image</th>
             <th>URL</th>
@@ -26,6 +27,7 @@
         @foreach($projects as $project)
         <tr>
             <td>{{ $project->id }}</td>
+             <td>{{ $project->employer->name ?? '-' }}</td>
             <td>{{ $project->title }}</td>
             <td>
                 @if($project->image)

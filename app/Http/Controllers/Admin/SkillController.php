@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Skill;
+use App\Models\SkillTitle;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -20,13 +21,14 @@ class SkillController extends Controller
 
     public function create()
     {
-        return view('admin.skills.create');
+          $titles = SkillTitle::all();
+    return view('admin.skills.create', compact('titles'));
     }
 
     public function store(Request $request)
     {
         $data = $request->validate([
-            'title' => 'required|string|max:255',
+    'skill_title_id' => 'required|exists:skill_titles,id',
             'name' => 'required|string|max:255',
             'level' => 'nullable|string|max:100',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:1024',
@@ -43,13 +45,14 @@ class SkillController extends Controller
 
     public function edit(Skill $skill)
     {
-        return view('admin.skills.edit', compact('skill'));
+          $titles = SkillTitle::all();
+    return view('admin.skills.edit', compact('skill', 'titles'));
     }
 
     public function update(Request $request, Skill $skill)
     {
         $data = $request->validate([
-            'title' => 'required|string|max:255',
+    'skill_title_id' => 'required|exists:skill_titles,id',
             'name' => 'required|string|max:255',
             'level' => 'nullable|string|max:100',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:1024',

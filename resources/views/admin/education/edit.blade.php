@@ -19,10 +19,19 @@
     @csrf
     @method('PUT')
 
-    <div class="mb-3">
-        <label>Institution Name</label>
-        <input type="text" name="institution" class="form-control" value="{{ $education->institution }}" required>
-    </div>
+  <div class="mb-3">
+    <label>Institution</label>
+    <select name="institution_id" class="form-control" required>
+        <option value="">Select Institution</option>
+        @foreach($institutions as $institution)
+            <option value="{{ $institution->id }}"
+                {{ old('institution_id', $education->institution_id ?? '') == $institution->id ? 'selected' : '' }}>
+                {{ $institution->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
 
     <div class="mb-3">
         <label>Course Title</label>
@@ -34,10 +43,17 @@
         <input type="text" name="degree_type" class="form-control" value="{{ $education->degree_type }}" required>
     </div>
 
-    <div class="mb-3">
-        <label>Duration (optional)</label>
-        <input type="text" name="duration" class="form-control" value="{{ $education->duration }}">
-    </div>
+ <div class="mb-3">
+    <label>Start Year</label>
+    <input type="number" name="start_date" class="form-control" min="1900" max="{{ date('Y') }}" value="{{ old('start_date', $education->start_date ? \Carbon\Carbon::parse($education->start_date)->format('Y') : '') }}">
+</div>
+
+<div class="mb-3">
+    <label>End Year</label>
+    <input type="number" name="end_date" class="form-control" min="1900" max="{{ date('Y') }}" value="{{ old('end_date', $education->end_date ? \Carbon\Carbon::parse($education->end_date)->format('Y') : '') }}">
+</div>
+
+
 
     <div class="mb-3">
         <label>Pass Category (optional)</label>

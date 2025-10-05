@@ -17,10 +17,19 @@
 
 <form action="{{ route('educations.store') }}" method="POST">
     @csrf
-    <div class="mb-3">
-        <label>Institution Name</label>
-        <input type="text" name="institution" class="form-control" required>
-    </div>
+  <div class="mb-3">
+    <label>Institution</label>
+    <select name="institution_id" class="form-control" required>
+        <option value="">Select Institution</option>
+        @foreach($institutions as $institution)
+            <option value="{{ $institution->id }}"
+                {{ old('institution_id', $education->institution_id ?? '') == $institution->id ? 'selected' : '' }}>
+                {{ $institution->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
 
     <div class="mb-3">
         <label>Course Title</label>
@@ -32,10 +41,37 @@
         <input type="text" name="degree_type" class="form-control" required>
     </div>
 
-    <div class="mb-3">
-        <label>Duration (optional)</label>
-        <input type="text" name="duration" class="form-control" placeholder="e.g., 2018 - 2022">
-    </div>
+  @php
+    $currentYear = date('Y');
+    $startYear = 1900; // earliest selectable year
+@endphp
+
+<div class="mb-3">
+    <label>Start Year</label>
+    <select name="start_date" class="form-control">
+        <option value="">Select Start Year</option>
+        @for($year = $currentYear; $year >= $startYear; $year--)
+            <option value="{{ $year }}" {{ old('start_date') == $year ? 'selected' : '' }}>
+                {{ $year }}
+            </option>
+        @endfor
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>End Year</label>
+    <select name="end_date" class="form-control">
+        <option value="">Select End Year</option>
+        @for($year = $currentYear; $year >= $startYear; $year--)
+            <option value="{{ $year }}" {{ old('end_date') == $year ? 'selected' : '' }}>
+                {{ $year }}
+            </option>
+        @endfor
+    </select>
+</div>
+
+
+
 
     <div class="mb-3">
         <label>Pass Category (optional)</label>

@@ -17,10 +17,19 @@
 
 <form action="{{ route('skills.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
-    <div class="mb-3">
-        <label>Title</label>
-        <input type="text" name="title" class="form-control" required>
-    </div>
+  <div class="mb-3">
+    <label>Skill Title</label>
+    <select name="skill_title_id" class="form-control" required>
+        <option value="">Select Skill Title</option>
+        @foreach($titles as $title)
+            <option value="{{ $title->id }}"
+                {{ old('skill_title_id', $skill->skill_title_id ?? '') == $title->id ? 'selected' : '' }}>
+                {{ $title->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
     <div class="mb-3">
         <label>Name</label>
         <input type="text" name="name" class="form-control" required>

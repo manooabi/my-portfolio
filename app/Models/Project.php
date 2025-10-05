@@ -13,5 +13,10 @@ class Project extends Model
         'description',
         'image',
         'url',
+         'employer_id',
     ];
+    public function employer()
+{
+    return $this->belongsTo(Employer::class);
+}
 }

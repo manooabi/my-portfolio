@@ -9,9 +9,13 @@ class Skill extends Model
 {
     use HasFactory;
       protected $fillable = [
-        'title',
+        'skill_title_id',
         'name',
         'level',
         'icon',
       ];
+      public function title()
+{
+    return $this->belongsTo(SkillTitle::class, 'skill_title_id');
+}
 }

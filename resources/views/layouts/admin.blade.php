@@ -66,6 +66,71 @@
         <div class="sidebar d-flex flex-column p-3">
             <h5 class="mb-4">Menu</h5>
             <ul class="nav nav-pills flex-column">
+
+    {{-- Dashboard --}}
+    <li class="nav-item mb-1">
+        <a class="nav-link" href="">Dashboard</a>
+    </li>
+
+    {{-- Projects --}}
+    <li class="nav-item mb-1">
+        <a class="nav-link" href="{{ route('projects.index') }}">Projects</a>
+    </li>
+
+    {{-- Skills Collapse --}}
+    <li class="nav-item mb-1">
+        <a class="nav-link" data-bs-toggle="collapse" href="#skillsMenu" role="button" aria-expanded="false" aria-controls="skillsMenu">
+            Skills
+        </a>
+        <div class="collapse ms-3" id="skillsMenu">
+            <ul class="nav flex-column">
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('skills.index') }}">Skills</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('skill-titles.index') }}">Skill Titles</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    {{-- Work Experience Collapse --}}
+    <li class="nav-item mb-1">
+        <a class="nav-link" data-bs-toggle="collapse" href="#workMenu" role="button" aria-expanded="false" aria-controls="workMenu">
+            Work Experience
+        </a>
+        <div class="collapse ms-3" id="workMenu">
+            <ul class="nav flex-column">
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('work-experiences.index') }}">Work Experience</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('employers.index') }}">Employers</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    {{-- Education Collapse --}}
+    <li class="nav-item mb-1">
+        <a class="nav-link" data-bs-toggle="collapse" href="#educationMenu" role="button" aria-expanded="false" aria-controls="educationMenu">
+            Education
+        </a>
+        <div class="collapse ms-3" id="educationMenu">
+            <ul class="nav flex-column">
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('educations.index') }}">Education</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('institutions.index') }}">Institutions</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+</ul>
+
+            <!-- <ul class="nav nav-pills flex-column">
                 <li class="nav-item mb-1">
                     <a class="nav-link" href="">Dashboard</a>
                 </li>
@@ -81,7 +146,20 @@
                 <li class="nav-item mb-1">
                     <a class="nav-link" href="{{ route('educations.index') }}">Education</a>
                 </li>
-            </ul>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('work-experiences.index') }}">Work Experience</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('employers.index') }}">Employers</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('skill-titles.index') }}">Skill Titles</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a class="nav-link" href="{{ route('institutions.index') }}">Institutions</a>
+                </li>
+
+            </ul> -->
         </div>
 
         {{-- ✅ Main Content --}}

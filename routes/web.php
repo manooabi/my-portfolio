@@ -1,9 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\EducationController;
+use App\Http\Controllers\Admin\EmployerController;
+use App\Http\Controllers\Admin\InstitutionController;
 use App\Http\Controllers\Admin\PersonalInfoController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SkillController;
+use App\Http\Controllers\Admin\SkillTitleController;
+use App\Http\Controllers\Admin\WorkExperienceController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +43,10 @@ Route::prefix('admin')->middleware(['auth','admin'])->group(function () {
              Route::get('personal-info/edit', [PersonalInfoController::class, 'edit'])->name('personal.edit');
     Route::put('personal-info/update', [PersonalInfoController::class, 'update'])->name('personal.update');
         Route::resource('educations', EducationController::class);
+    Route::resource('work-experiences', WorkExperienceController::class);
+    Route::resource('employers', EmployerController::class);
+    Route::resource('skill-titles', SkillTitleController::class);
+    Route::resource('institutions', InstitutionController::class);
 
     // we'll create resource routes for admin projects later:
     // Route::resource('projects', AdminProjectController::class);

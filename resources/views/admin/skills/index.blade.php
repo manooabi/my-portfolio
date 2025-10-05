@@ -27,7 +27,7 @@
         @foreach($skills as $skill)
         <tr>
             <td>{{ $skill->id }}</td>
-             <td>{{ $skill->title }}</td>
+            <td>{{ $skill->title->name ?? '-' }}</td>
             <td>{{ $skill->name }}</td>
             <td>{{ $skill->level }}</td>
             <td>
