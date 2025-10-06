@@ -28,11 +28,18 @@ class PersonalInfoController extends Controller
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
             'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cv' => 'nullable|mimes:pdf,doc,docx|max:5120', // 5MB max
             'linkedin' => 'nullable|url',
             'github' => 'nullable|url',
             'twitter' => 'nullable|url',
         ]);
-
+// Handle CV upload
+if ($request->hasFile('cv')) {
+    if ($info && $info->cv && Storage::disk('public')->exists($info->cv)) {
+        Storage::disk('public')->delete($info->cv);
+    }
+    $data['cv'] = $request->file('cv')->store('personal/cv', 'public');
+}
         // Handle profile image
         if ($request->hasFile('profile_image')) {
             if ($info && $info->profile_image && Storage::disk('public')->exists($info->profile_image)) {

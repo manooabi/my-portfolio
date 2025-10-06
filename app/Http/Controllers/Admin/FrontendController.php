@@ -36,8 +36,12 @@ class FrontendController extends Controller
         ->orderByDesc('end_date')
         ->get();
 
-        $experiences = WorkExperience::with('employer')->orderByDesc('start_date')->get();
-
+       // $experiences = WorkExperience::with('employer')->orderByDesc('start_date')->get();
+$experiences = WorkExperience::with('employer')
+    ->orderByDesc('is_present')
+    ->orderByDesc('start_date')
+    ->get();
+    
         return view('frontend.index', compact(
             'personal',
             'skillTitles',

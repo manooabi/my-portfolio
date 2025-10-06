@@ -43,10 +43,17 @@
         <input type="date" name="start_date" class="form-control" value="{{ $workExperience->start_date }}">
     </div>
 
-    <div class="mb-3">
-        <label>End Date (optional)</label>
-        <input type="date" name="end_date" class="form-control" value="{{ $workExperience->end_date }}">
-    </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="is_present" name="is_present" value="1"
+        {{ old('is_present', $workExperience->is_present ?? 0) ? 'checked' : '' }}>
+    <label class="form-check-label" for="is_present">I currently work here</label>
+</div>
+
+<div class="mb-3" id="endDateDiv" {{ $workExperience->is_present ? 'style=display:none;' : '' }}>
+    <label>End Date (optional)</label>
+    <input type="date" name="end_date" class="form-control" value="{{ $workExperience->end_date }}">
+</div>
+
 
     <div class="mb-3">
         <label>Description</label>
@@ -57,3 +64,20 @@
     <a href="{{ route('work-experiences.index') }}" class="btn btn-secondary">Cancel</a>
 </form>
 @endsection
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const checkbox = document.getElementById('is_present');
+    const endDateDiv = document.getElementById('endDateDiv');
+
+    function toggleEndDate() {
+        if (checkbox.checked) {
+            endDateDiv.style.display = 'none';
+        } else {
+            endDateDiv.style.display = 'block';
+        }
+    }
+
+    checkbox.addEventListener('change', toggleEndDate);
+    toggleEndDate(); // initialize on page load
+});
+</script>

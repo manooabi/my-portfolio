@@ -60,6 +60,13 @@
             <img src="{{ asset('storage/'.$info->profile_image) }}" width="100" class="mt-2">
         @endif
     </div>
+<div class="mb-3">
+    <label>Upload CV</label>
+    <input type="file" name="cv" class="form-control">
+    @if($info && $info->cv)
+        <a href="{{ asset('storage/'.$info->cv) }}" target="_blank" class="mt-2 d-block">View current CV</a>
+    @endif
+</div>
 
     <h4>Social Links</h4>
 

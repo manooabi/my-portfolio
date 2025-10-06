@@ -14,6 +14,7 @@ class WorkExperience extends Model
         'description',
         'start_date',
         'end_date',
+        'is_present',
     ];
     public function employer()
 {

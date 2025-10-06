@@ -29,7 +29,15 @@ class WorkExperienceController extends Controller
             'description' => 'nullable|string',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
+            'is_present' => 'nullable|boolean', // <-- add this
+
         ]);
+        $data['is_present'] = $request->has('is_present') ? 1 : 0;
+
+           // If currently working, nullify end_date
+    if ($data['is_present']) {
+        $data['end_date'] = null;
+    }
 
         WorkExperience::create($data);
 
@@ -50,8 +58,15 @@ class WorkExperienceController extends Controller
             'description' => 'nullable|string',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-        ]);
+             'is_present' => 'nullable|boolean', // <-- add this
 
+        ]);
+        $data['is_present'] = $request->has('is_present') ? 1 : 0;
+
+          if ($data['is_present']) {
+        $data['end_date'] = null;
+    }
+    
         $workExperience->update($data);
 
         return redirect()->route('work-experiences.index')->with('success', 'Work experience updated successfully.');
