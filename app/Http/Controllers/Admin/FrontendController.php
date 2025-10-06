@@ -31,7 +31,11 @@ class FrontendController extends Controller
         $freelanceProjects = $projects->filter(fn($p) => $p->employer_id === null);
 
         // Education and experiences (ordered)
-        $educations = Education::with('institution')->orderByDesc('start_date')->get();
+        $educations = Education::with('institution')
+        ->orderByRaw("CASE WHEN end_date IS NULL THEN 0 ELSE 1 END DESC")
+        ->orderByDesc('end_date')
+        ->get();
+
         $experiences = WorkExperience::with('employer')->orderByDesc('start_date')->get();
 
         return view('frontend.index', compact(
