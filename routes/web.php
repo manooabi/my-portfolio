@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\EmployerController;
+use App\Http\Controllers\Admin\FrontendController;
 use App\Http\Controllers\Admin\InstitutionController;
 use App\Http\Controllers\Admin\PersonalInfoController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -25,6 +26,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/', [FrontendController::class, 'index'])->name('frontend.index');
+Route::post('/contact', [FrontendController::class, 'contactSubmit'])->name('frontend.contact.submit');
 
 Route::get('/admin/login', [AuthController::class, 'showLoginForm'])->name('admin.login');
 Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.submit');

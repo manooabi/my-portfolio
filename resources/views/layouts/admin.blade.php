@@ -72,6 +72,21 @@
         <a class="nav-link" href="">Dashboard</a>
     </li>
 
+    {{-- Personal Info --}}
+<li class="nav-item mb-1">
+    <a class="nav-link" data-bs-toggle="collapse" href="#personalMenu" role="button" aria-expanded="false" aria-controls="personalMenu">
+        Personal Info
+    </a>
+    <div class="collapse ms-3" id="personalMenu">
+        <ul class="nav flex-column">
+   
+            <li class="nav-item mb-1">
+                <a class="nav-link" href="{{ route('personal.edit') }}">Edit Info</a>
+            </li>
+        </ul>
+    </div>
+</li>
+
     {{-- Projects --}}
     <li class="nav-item mb-1">
         <a class="nav-link" href="{{ route('projects.index') }}">Projects</a>

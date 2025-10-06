@@ -25,30 +25,28 @@
             <th>Actions</th>
         </tr>
     </thead>
-    <tbody>
-        @foreach($educations as $edu)
-        <tr>
-            <td>{{ $edu->id }}</td>
-            <td>{{ $edu->institution ? $edu->institution->name : '-' }}</td>
-            <td>{{ $edu->course_title }}</td>
-            <td>{{ $edu->degree_type }}</td>
-         <td>
-    {{ $edu->start_date ? \Carbon\Carbon::parse($edu->start_date)->format('Y') : '-' }} -
-    {{ $edu->end_date ? \Carbon\Carbon::parse($edu->end_date)->format('Y') : 'Present' }}
-</td>
+  <tbody>
+@foreach($educations as $edu)
+<tr>
+    <td>{{ $edu->id }}</td>
+    <td>{{ $edu->institution ? $edu->institution->name : '-' }}</td>
+    <td>{{ $edu->course_title }}</td>
+    <td>{{ $edu->degree_type }}</td>
+    <td>{{ $edu->start_date ?? '-' }}</td>
+    <td>{{ $edu->end_date ?? 'Present' }}</td>
+    <td>{{ $edu->pass_category ?? '-' }}</td>
+    <td>
+        <a href="{{ route('educations.edit', $edu) }}" class="btn btn-sm btn-warning">Edit</a>
+        <form action="{{ route('educations.destroy', $edu) }}" method="POST" class="d-inline-block" onsubmit="return confirm('Delete this education?')">
+            @csrf
+            @method('DELETE')
+            <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+    </td>
+</tr>
+@endforeach
+</tbody>
 
-            <td>{{ $edu->pass_category }}</td>
-            <td>
-                <a href="{{ route('educations.edit', $edu) }}" class="btn btn-sm btn-warning">Edit</a>
-                <form action="{{ route('educations.destroy', $edu) }}" method="POST" class="d-inline-block" onsubmit="return confirm('Delete this education?')">
-                    @csrf
-                    @method('DELETE')
-                    <button class="btn btn-sm btn-danger">Delete</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
 </table>
 
 {{ $educations->links() }}

@@ -9,4 +9,8 @@ class SkillTitle extends Model
 {
     use HasFactory;
      protected $fillable = ['name'];
+     public function skills()
+{
+    return $this->hasMany(\App\Models\Skill::class);
+}
 }
