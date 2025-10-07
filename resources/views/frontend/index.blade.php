@@ -119,6 +119,20 @@
   </div>
 
   <ul class="nav-tabs-modern mb-5" data-aos="fade-up" data-aos-delay="100">
+  <li class="nav-tab-item">
+    <button class="nav-tab-link active" data-bs-target="#workProjects" type="button">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+      Work Projects
+    </button>
+  </li>
+  <li class="nav-tab-item">
+    <button class="nav-tab-link" data-bs-target="#freelanceProjects" type="button">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Freelance Projects
+    </button>
+  </li>
+</ul>
+  <!-- <ul class="nav-tabs-modern mb-5" data-aos="fade-up" data-aos-delay="100">
     <li class="nav-tab-item">
       <button class="nav-tab-link active" data-bs-toggle="pill" data-bs-target="#workProjects">
         <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
@@ -131,7 +145,7 @@
         Freelance Projects
       </button>
     </li>
-  </ul>
+  </ul> -->
 
   <div class="tab-content">
     {{-- Work Projects --}}
@@ -402,8 +416,123 @@
 </section>
 
 @endsection
-
 @push('scripts')
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS (Animate On Scroll) library
+  AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 50,
+    delay: 100
+  });
+
+  // PROJECT TABS - Pure JavaScript Solution (no Bootstrap tab plugin)
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.nav-tab-link');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+    
+    // Remove Bootstrap's automatic tab initialization to prevent conflicts
+    tabButtons.forEach(button => {
+      // Remove Bootstrap data attributes temporarily during click
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Get target from data attribute
+        const targetId = this.getAttribute('data-bs-target');
+        
+        // Remove active from all buttons
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Remove show and active from all panes
+        tabPanes.forEach(pane => {
+          pane.classList.remove('show', 'active');
+        });
+        
+        // Activate clicked button
+        this.classList.add('active');
+        
+        // Show corresponding pane
+        const targetPane = document.querySelector(targetId);
+        if (targetPane) {
+          targetPane.classList.add('show', 'active');
+          
+          // Refresh AOS after tab content is visible
+          setTimeout(() => {
+            AOS.refresh();
+          }, 150);
+        }
+      });
+    });
+  });
+</script>
+@endpush
+<!-- @push('scripts')
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS (Animate On Scroll) library
+  AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 50,
+    delay: 100
+  });
+
+  // PROJECT TABS FIX - Manual tab switching
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.nav-tab-link');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+    
+    console.log('Tab buttons found:', tabButtons.length); // Debug
+    console.log('Tab panes found:', tabPanes.length); // Debug
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        console.log('Tab clicked:', this.getAttribute('data-bs-target')); // Debug
+        
+        // Remove active class from all buttons
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Remove active and show from all panes
+        tabPanes.forEach(pane => {
+          pane.classList.remove('show', 'active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Show target pane
+        const targetId = this.getAttribute('data-bs-target');
+        const targetPane = document.querySelector(targetId);
+        
+        console.log('Target pane:', targetPane); // Debug
+        
+        if (targetPane) {
+          targetPane.classList.add('show', 'active');
+          
+          // Refresh AOS animations after tab switch
+          setTimeout(() => {
+            AOS.refresh();
+          }, 100);
+        }
+      });
+    });
+  });
+
+  // Keep the original Bootstrap tab event listener as backup
+  document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
+    tab.addEventListener('shown.bs.tab', function () {
+      AOS.refresh();
+    });
+  });
+</script>
+@endpus -->
+<!-- @push('scripts')
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
   // Initialize AOS (Animate On Scroll) library
@@ -422,4 +551,4 @@
     });
   });
 </script>
-@endpush
+@endpush -->

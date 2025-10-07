@@ -27,8 +27,8 @@ class FrontendController extends Controller
         // - freelanceProjects: projects without an employer (self-employed/freelance)
         // NOTE: If your Projects table has a 'type' column, adapt the query accordingly.
         $projects = Project::with('employer')->latest()->get();
-        $workProjects = $projects->filter(fn($p) => $p->employer_id !== null);
-        $freelanceProjects = $projects->filter(fn($p) => $p->employer_id === null);
+        $workProjects = $projects->filter(fn($p) => $p->employer_id !== null && $p->employer_id != 7);
+    $freelanceProjects = $projects->filter(fn($p) => $p->employer_id === null || $p->employer_id == 7);
 
         // Education and experiences (ordered)
         $educations = Education::with('institution')
