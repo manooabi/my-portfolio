@@ -16,7 +16,9 @@ class PersonalInfo extends Model
         'phone',
         'address',
         'profile_image',
+        'profile_image_url',
         'cv',
+        'cv_url',
         'social_links',
     ];
         // Helper to get social links as array

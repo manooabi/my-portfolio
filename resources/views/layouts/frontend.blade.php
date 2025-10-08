@@ -1127,7 +1127,9 @@
           <li class="nav-item"><a class="nav-link nav-link-modern" href="#contact">Contact</a></li>
 
           <li class="nav-item ms-lg-3">
-            <a class="btn-modern btn-secondary btn-sm" href="{{ asset('storage/' . ($personal->cv ?? 'resume.pdf')) }}" download>
+            <!-- <a class="btn-modern btn-secondary btn-sm" href="{{ asset('storage/' . ($personal->cv ?? 'resume.pdf')) }}" download> -->
+               <a class="btn-modern btn-secondary btn-sm"  href="{{ $personal->cv_url }}" download>
+            
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
               Download CV
             </a>

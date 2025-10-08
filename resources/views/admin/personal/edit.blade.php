@@ -53,19 +53,29 @@
         <input type="text" name="address" class="form-control" value="{{ old('address', $info->address ?? '') }}">
     </div>
 
-    <div class="mb-3">
+ <div class="mb-3">
+    <label>Profile Image</label>
+    <input type="file" name="profile_image" class="form-control">
+    @if($info && $info->profile_image_url)
+        <div class="mt-2">
+            <img src="{{ $info->profile_image_url }}" width="100" class="img-thumbnail" alt="Profile Image">
+            <a href="{{ $info->profile_image_url }}" target="_blank" class="d-block small">View full size</a>
+        </div>
+    @endif
+</div>
+    <!-- <div class="mb-3">
         <label>Profile Image</label>
         <input type="file" name="profile_image" class="form-control">
         @if($info && $info->profile_image)
             <img src="{{ asset('storage/'.$info->profile_image) }}" width="100" class="mt-2">
         @endif
-    </div>
+    </div> -->
 <div class="mb-3">
     <label>Upload CV</label>
     <input type="file" name="cv" class="form-control">
-    @if($info && $info->cv)
-        <a href="{{ asset('storage/'.$info->cv) }}" target="_blank" class="mt-2 d-block">View current CV</a>
-    @endif
+ @if($info && $info->cv_url)
+    <a href="{{ $info->cv_url }}" target="_blank" class="mt-2 d-block">View current CV</a>
+@endif
 </div>
 
     <h4>Social Links</h4>

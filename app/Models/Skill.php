@@ -13,6 +13,7 @@ class Skill extends Model
         'name',
         'level',
         'icon',
+        'icon_url'
       ];
       public function title()
 {

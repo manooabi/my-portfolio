@@ -55,6 +55,13 @@ return [
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
         ],
+          'google' => [
+        'driver' => 'google',
+        'serviceAccount' => [
+            'keyFilePath' => storage_path('app/' . env('GOOGLE_SERVICE_ACCOUNT_JSON')),
+        ],
+        'folderId' => env('GOOGLE_DRIVE_FOLDER_ID'),
+    ],
 
     ],
 

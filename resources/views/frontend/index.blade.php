@@ -45,11 +45,12 @@
 
     <div class="col-lg-5 col-md-6 text-center hero-image-col" data-aos="fade-left" data-aos-delay="400">
       <div class="profile-image-wrapper">
-        @if(!empty($personal->profile_image))
-          <img src="{{ asset('storage/'.$personal->profile_image) }}" class="profile-image" alt="{{ $personal->name }}">
-          <div class="profile-glow"></div>
-        @endif
-      </div>
+    @if(!empty($personal->profile_image_url))
+        <img src="{{ $personal->profile_image_url }}" class="profile-image" alt="Profile Image">
+        <div class="profile-glow"></div>
+    @endif
+</div>
+
       <div class="contact-pills">
         <div class="contact-pill">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -319,7 +320,7 @@
             @foreach($title->skills as $skill)
               <div class="skill-tag">
                 @if($skill->icon)
-                  <img src="{{ asset('storage/'.$skill->icon) }}" alt="{{ $skill->name }}" class="skill-icon">
+                  <img src="{{ $skill->icon_url }}" alt="{{ $skill->name }}" class="skill-icon">
                 @endif
                 <span class="skill-name">{{ $skill->name }}</span>
                 @if($skill->level)

@@ -32,7 +32,7 @@
             <td>{{ $skill->level }}</td>
             <td>
                 @if($skill->icon)
-                    <img src="{{ asset('storage/'.$skill->icon) }}" width="50">
+    <img src="{{ $skill->icon_url }}" alt="{{ $skill->name }}" class="skill-icon" width="50">
                 @endif
             </td>
             <td>

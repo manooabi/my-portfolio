@@ -45,9 +45,12 @@
     <div class="mb-3">
         <label>Icon (optional)</label>
         <input type="file" name="icon" class="form-control">
-        @if($skill->icon)
+          @if($skill->icon)
+    <img src="{{ $skill->icon_url }}" alt="{{ $skill->name }}" class="skill-icon" width="50">
+                @endif
+        <!-- @if($skill->icon)
             <img src="{{ asset('storage/'.$skill->icon) }}" width="50" class="mt-2">
-        @endif
+        @endif -->
     </div>
 
     <button class="btn btn-success">Update</button>
