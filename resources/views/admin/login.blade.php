@@ -34,7 +34,7 @@
             </div>
           </form>
 
-          <p class="text-muted small mt-3 mb-0">Default seeded admin: <strong>admin@example.com</strong> / <strong>password123</strong></p>
+          <!-- <p class="text-muted small mt-3 mb-0">Default seeded admin: <strong>admin@example.com</strong> / <strong>password123</strong></p> -->
         </div>
       </div>
     </div>

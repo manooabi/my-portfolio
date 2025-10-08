@@ -193,7 +193,7 @@
                   <p class="modal-description">{{ $project->description }}</p>
                   @if($project->url)
                     <a href="{{ $project->url }}" target="_blank" class="btn-modern btn-primary mt-3">
-                      Visit Project
+                      Read More
                       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
                     </a>
                   @endif
@@ -254,7 +254,7 @@
                   <p class="modal-description">{{ $project->description }}</p>
                   @if($project->url)
                     <a href="{{ $project->url }}" target="_blank" class="btn-modern btn-primary mt-3">
-                      Visit Project
+                      Read more
                       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
                     </a>
                   @endif
